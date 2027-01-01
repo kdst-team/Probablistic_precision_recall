@@ -22,7 +22,7 @@ def get_pairwise_distances(real, fake, jobs = 8, gpu = False):
 
 def get_average_of_knn_distance(x, kth, gpu = False):
     if not gpu:
-        indices = np.argpartition(x, kth + 1, axis = -1)[..., :kth+1]
+        indices = np.argpartition(x, kth, axis = -1)[..., :kth+1]
         k_smallests = np.take_along_axis(x, indices, axis = -1)
         kth_values = k_smallests.max(axis = -1)
         k_nearest = np.mean(kth_values)
